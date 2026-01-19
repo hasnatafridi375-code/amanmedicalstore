@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aman Medical Store - Your trusted source for genuine medicines, healthcare products, and 24/7 support in Karachi.">
+    <title>Aman Medical Store | Premium Healthcare</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons (High Quality SVGs) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        :root {
+            --primary: #1a9b8a;
+            --primary-dark: #148073;
+            --accent: #2c3e50;
+            --light: #f9fcff;
+            --white: #ffffff;
+            --shadow: 0 10px 40px rgba(26, 155, 138, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--accent);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Animations --- */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(26, 155, 138, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(26, 155, 138, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(26, 155, 138, 0); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Navbar --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav .logo i {
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--accent);
+            font-weight: 500;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu Button */
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--accent);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center; /* Centered visually */
+            padding: 0 5%;
+            background: linear-gradient(135deg, #e6f9f6 0%, #ffffff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative Background Blobs */
+        .blob {
+            position: absolute;
+            background: linear-gradient(to right, #1a9b8a, #4fd1c5);
+            border-radius: 50%;
+            opacity: 0.1;
+            filter: blur(60px);
+            animation: float 8s ease-in-out infinite;
+            z-index: 0;
+        }
+        .blob-1 { width: 400px; height: 400px; top: -100px; left: -100px; }
+        .blob-2 { width: 300px; height: 300px; bottom: 50px; right: -50px; animation-delay: 4s; }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem; /* Scaled for 4k/Large screens */
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: var(--accent);
+            font-weight: 800;
+            background: -webkit-linear-gradient(0deg, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .cta-btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            background: var(--primary);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(26, 155, 138, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .cta-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(26, 155, 138, 0.4);
+        }
+
+        .cta-btn i {
+            font-size: 1.3rem;
+        }
+
+        /* --- Services Section --- */
+        section {
+            padding: 100px 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h3 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            color: #777;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(0,0,0,0.03);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: var(--primary);
+            opacity: 0.05;
+            transition: 0.4s;
+            z-index: 0;
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+        }
+
+        .card:hover::before {
+            height: 100%;
+        }
+
+        .card i {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card h4 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #666;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- About Section --- */
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h3 {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            background: linear-gradient(45deg, var(--light), #fff);
+            height: 400px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+        }
+        
+        .about-blob {
+            font-size: 10rem;
+            color: var(--primary);
+            opacity: 0.2;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* --- Contact Section --- */
+        .contact {
+            background: var(--primary);
+            border-radius: 30px;
+            padding: 80px 40px;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact h3 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .contact-item:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-5px);
+        }
+
+        .contact-item i {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #0f4c45;
+            color: rgba(255,255,255,0.7);
+            padding: 40px 5%;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin-top: 10px;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 3rem; }
+            .about-container { flex-direction: column; }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: 0.4s ease;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            }
+
+            nav ul.active {
+                left: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero h1 { font-size: 2.5rem; }
+            .hero { text-align: center; padding-top: 100px; }
+            section { padding: 60px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nav -->
+    <nav>
+        <div class="logo">
+            <i class="ph-fill ph-first-aid-kit"></i>
+            Aman Medical
+        </div>
+        <ul id="nav-menu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Categories</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="ph ph-list"></i>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="hero" id="home">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        
+        <div class="hero-content reveal">
+            <h1>Your Trusted Partner in Health & Wellness</h1>
+            <p>Providing genuine medicines, expert advice, and fast delivery to ensure your health is never compromised.</p>
+            <a href="https://wa.me/923450731223" target="_blank" class="cta-btn">
+                <i class="ph ph-whatsapp-logo"></i>
+                Order on WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <!-- Services -->
+    <section id="services">
+        <div class="section-header reveal">
+            <h3>Medicine Categories</h3>
+            <p>Explore our wide range of pharmaceutical products tailored for your needs.</p>
+        </div>
+        
+        <div class="cards">
+            <div class="card reveal">
+                <i class="ph ph-pill"></i>
+                <h4>Tablets & Capsules</h4>
+                <p>Wide range of antibiotics, painkillers, and daily supplements.</p>
+            </div>
+            <div class="card reveal">
+                <i class="ph ph-flask"></i>
+                <h4>Syrups & Liquids</h4>
+                <p>Effective cough syrups, vitamins, and liquid medications.</p>
+            </div>
+            <div class="card reveal">
+                <i class="ph ph-syringe"></i>
+                <h4>Injections</h4>
+                <p>Insulin, vaccines, and specialized injections stored safely.</p>
+            </div>
+            <div class="card reveal">
+                <i class="ph ph-heartbeat"></i>
+                <h4>Wellness Products</h4>
+                <p>Blood pressure monitors, thermometers, and skincare.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <div class="about-container">
+            <div class="about-image reveal">
+                <i class="ph ph-hospital about-blob"></i>
+            </div>
+            <div class="about-text reveal">
+                <h3>About Aman Medical Store</h3>
+                <p>
+                    Established with a mission to serve the community, Aman Medical Store is dedicated to providing only 
+                    <strong>100% genuine and authentic medicines</strong>. We understand the importance of quality in healthcare, 
+                    and our experienced pharmacists are always ready to assist you.
+                </p>
+                <p>
+                    From specialized prescriptions to over-the-counter essentials, we maintain a comprehensive stock 
+                    to ensure you find what you need, when you need it.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="contact reveal">
+            <div class="contact-content">
+                <h3>Get in Touch</h3>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <i class="ph ph-phone"></i>
+                        <p>+92 345 0731223</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="ph ph-map-pin"></i>
+                        <p>Karachi, Pakistan</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="ph ph-clock"></i>
+                        <p>Open 24/7</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Aman Medical Store. All Rights Reserved.</p>
+        <p>Designed for Excellence</p>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('nav-menu');
+            menu.classList.toggle('active');
+        }
+
+        // Close menu when clicking a link
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('nav-menu').classList.remove('active');
+            });
+        });
+
+        // Scroll Animation Observer
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
